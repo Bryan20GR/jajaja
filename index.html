@@ -1,0 +1,902 @@
+
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mr. Elixir — Perfumería Premium</title>
+  <meta name="description" content="Mr. Elixir: perfumería premium con colecciones para hombre, mujer y unisex. Diseño épico con Bootstrap 5.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand-1: #7c3aed;   
+      --brand-2: #06b6d4; 
+      --brand-3: #f43f5e;   
+      --glass-bg: rgba(255,255,255,.06);
+      --glass-br: rgba(255,255,255,.12);
+    }
+    body{font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;}
+
+   
+    .bg-epic{
+      background:
+        radial-gradient(1200px 800px at 120% -10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(900px 600px at -20% 10%, rgba(6,182,212,.25), transparent 60%),
+        radial-gradient(800px 600px at 30% 120%, rgba(244,63,94,.25), transparent 60%),
+        linear-gradient(180deg, rgba(20,20,28,1) 0%, rgba(12,12,18,1) 100%);
+    }
+
+    .glass{
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-br);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 1.25rem;
+    }
+
+    .btn-brand{
+      background-image: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--brand-3));
+      border: 0; color: #fff; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(124,58,237,.35);
+    }
+    .btn-brand:hover{ filter: brightness(1.1); transform: translateY(-1px); }
+
+    .text-gradient{
+      background-image: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--brand-3));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .navbar{
+      background: rgba(10,10,16,.55)!important;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    
+    .card-glow{ position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.07); }
+    .card-glow::before{
+      content:""; position:absolute; inset:-1px; z-index:0;
+      background: conic-gradient(from 0deg, var(--brand-1), var(--brand-2), var(--brand-3), var(--brand-1));
+      filter: blur(24px); opacity:.25; transform: scale(1.2);
+    }
+    .card-glow .card-body, .card-glow img{ position: relative; z-index:1; }
+
+    .tag{font-size:.75rem; padding:.25rem .5rem; border-radius:999px; background:rgba(255,255,255,.1);}
+
+    
+    .parallax{
+      background-image: url('https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover; background-attachment: fixed; background-position: center;
+      position: relative; isolation: isolate;
+    }
+    .parallax::after{ content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); z-index:0; }
+    .parallax > *{ position: relative; z-index:1; }
+
+   
+    .float-y{ transition: transform .25s ease; }
+    .float-y:hover{ transform: translateY(-6px); }
+
+    .rating i{ color: #f8d24b; }
+
+   
+    section{ scroll-margin-top: 5rem; }
+
+    
+    #toTop{ position: fixed; right: 1rem; bottom: 1rem; z-index: 1050; display:none; }
+
+    
+    .swatch{ width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); cursor: pointer; }
+  </style>
+</head>
+<body class="bg-epic" data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+  
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="#inicio">
+        <i class="bi bi-stars me-2"></i>
+        Mr. <span class="text-gradient">Elixir</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#colecciones">Colecciones</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+            <ul class="dropdown-menu dropdown-menu-dark glass p-2">
+              <li><a class="dropdown-item rounded" href="#hombres"><i class="bi bi-gender-male me-2"></i>Hombres</a></li>
+              <li><a class="dropdown-item rounded" href="#mujeres"><i class="bi bi-gender-female me-2"></i>Mujeres</a></li>
+              <li><a class="dropdown-item rounded" href="#unisex"><i class="bi bi-gender-ambiguous me-2"></i>Unisex</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item rounded" href="#ofertas"><i class="bi bi-fire me-2"></i>Ofertas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#personaliza">Personaliza</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="fundadores.html">Fundadores</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#searchModal" title="Buscar"><i class="bi bi-search"></i></button>
+          <button class="btn btn-outline-light btn-sm" id="themeToggle" title="Modo claro/oscuro"><i class="bi bi-moon-stars"></i></button>
+          <button class="btn btn-outline-light btn-sm position-relative" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart" title="Carrito">
+            <i class="bi bi-bag"></i>
+            <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <header id="inicio" class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <div class="glass p-4 p-lg-5">
+          <span class="tag">Nueva temporada</span>
+          <h1 class="display-4 fw-bold mt-3">Perfumes de <span class="text-gradient">alto impacto</span> para quien deja huella</h1>
+          <p class="lead text-secondary">Descubre fragancias artesanales con fijación extrema y notas memorables. Diseñado con <strong>Bootstrap</strong>, pensado para almas legendarias.</p>
+          <div class="d-flex gap-3">
+            <a href="#colecciones" class="btn btn-brand btn-lg px-4"><i class="bi bi-shop-window me-2"></i>Explorar colecciones</a>
+            <a href="#personaliza" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-magic me-2"></i>Crear mi esencia</a>
+          </div>
+          <div class="mt-4 d-flex align-items-center gap-3">
+            <div class="swatch" title="Amanecer" data-scheme="default" style="background-image:linear-gradient(45deg,#7c3aed,#06b6d4,#f43f5e)"></div>
+            <div class="swatch" title="Neón" data-scheme="neon" style="background-image:linear-gradient(45deg,#22d3ee,#a855f7,#fb7185)"></div>
+            <div class="swatch" title="Aqua" data-scheme="aqua" style="background-image:linear-gradient(45deg,#14b8a6,#60a5fa,#c084fc)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass p-2 p-lg-3">
+          <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner rounded-4">
+              <div class="carousel-item active">
+                <img class="d-block w-100" alt="Perfume sobre mármol" src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1600&auto=format&fit=crop">
+                <div class="carousel-caption text-start">
+                  <h5>Edición Limitada</h5><p>Notas amaderadas con corazón de ámbar.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img class="d-block w-100" alt="Frascos de perfume coloridos" src="img/frag_1.webp">
+                <div class="carousel-caption">
+                  <h5>Color que inspira</h5><p>Expresa tu mood con nuestra paleta de aromas.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img class="d-block w-100" alt="Perfume con flores" src="img/frag_florales.webp">
+                <div class="carousel-caption text-end">
+                  <h5>Fijación extrema</h5><p>Formulaciones de larga duración, todo el día.</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <section id="colecciones" class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="fw-bold mb-0">Colecciones destacadas</h2>
+      <a href="#catalogo" class="link-light">Ver todo<i class="bi bi-arrow-right-short ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card card-glow glass h-100 float-y">
+          <img src="img/frag_6.webp" class="card-img-top" alt="Colección Hombres">
+          <div class="card-body">
+            <span class="tag"><i class="bi bi-gender-male me-1"></i>Hombres</span>
+            <h3 class="h4 mt-2">Aromas intensos</h3>
+            <p class="text-secondary">Especias, cuero y maderas nobles para una presencia imparable.</p>
+            <a href="#hombres" class="btn btn-outline-light">Explorar</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-glow glass h-100 float-y">
+          <img src="img/frag_3.jpg" class="card-img-top" alt="Colección Mujeres">
+          <div class="card-body">
+            <span class="tag"><i class="bi bi-gender-female me-1"></i>Mujeres</span>
+            <h3 class="h4 mt-2">Elegancia floral</h3>
+            <p class="text-secondary">Bouquets luminosos con vainillas cremosas y cítricos chispeantes.</p>
+            <a href="#mujeres" class="btn btn-outline-light">Explorar</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-glow glass h-100 float-y">
+          <img src="img/frag_8.jpg" class="card-img-top" alt="Colección Unisex">
+          <div class="card-body">
+            <span class="tag"><i class="bi bi-gender-ambiguous me-1"></i>Unisex</span>
+            <h3 class="h4 mt-2">Minimal & moderno</h3>
+            <p class="text-secondary">Composiciones limpias y versátiles para todos.</p>
+            <a href="#unisex" class="btn btn-outline-light">Explorar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="parallax py-5 my-4">
+    <div class="container text-center">
+      <h2 class="display-6 fw-bold">Fragancias que cuentan tu historia</h2>
+      <p class="lead">Únete a la casa Mr. Elixir y recibe lanzamientos antes que nadie.</p>
+      <a href="#newsletter" class="btn btn-brand btn-lg"><i class="bi bi-envelope-heart me-2"></i>Suscribirme</a>
+    </div>
+  </section>
+
+  
+  <section id="hombres" class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="fw-bold mb-0"><i class="bi bi-gender-male me-2"></i>Hombres</h2>
+      <button class="btn btn-outline-light" data-bs-toggle="offcanvas" data-bs-target="#filters" aria-controls="filters"><i class="bi bi-sliders me-2"></i>Filtros</button>
+    </div>
+    <div class="row g-4" id="gridHombres">
+      
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/bella_img.jpg" class="card-img-top" alt="Noctis Leather">
+          <div class="card-body">
+            <h5 class="card-title">Noctis Leather</h5>
+            <p class="small text-secondary">Cuero • Pimienta negra • Cedro</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating" aria-label="4.5 de 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              <span class="badge text-bg-danger">-20%</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 480</span>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-light" data-quickview='{"name":"Noctis Leather","notes":"Cuero, Pimienta, Cedro","price":480,"img":"https://images.unsplash.com/photo-1617201830406-61e6e4dc0b7b?q=80&w=1200&auto=format&fit=crop"}'>Vista rápida</button>
+                <button class="btn btn-sm btn-brand" data-addcart='{"name":"Noctis Leather","price":480}'>Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/frag_10.webp" class="card-img-top" alt="Atlas Vetyver">
+          <div class="card-body">
+            <h5 class="card-title">Atlas Vetyver</h5>
+            <p class="small text-secondary">Vetiver • Bergamota • Nuez moscada</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-warning">Nuevo</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 520</span>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-light" data-quickview='{"name":"Atlas Vetyver","notes":"Vetiver, Bergamota, Nuez moscada","price":520,"img":"https://images.unsplash.com/photo-1615109396222-619622d17ed0?q=80&w=1200&auto=format&fit=crop"}'>Vista rápida</button>
+                <button class="btn btn-sm btn-brand" data-addcart='{"name":"Atlas Vetyver","price":520}'>Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/frag_4.avif" class="card-img-top" alt="Shadow Spice">
+          <div class="card-body">
+            <h5 class="card-title">Shadow Spice</h5>
+            <p class="small text-secondary">Cardamomo • Ámbar • Tabaco</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-info">Top ventas</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 450</span>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-light" data-quickview='{"name":"Shadow Spice","notes":"Cardamomo, Ámbar, Tabaco","price":450,"img":"https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1200&auto=format&fit=crop"}'>Vista rápida</button>
+                <button class="btn btn-sm btn-brand" data-addcart='{"name":"Shadow Spice","price":450}'>Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/one_million.webp" class="card-img-top" alt="Cedar Surge">
+          <div class="card-body">
+            <h5 class="card-title">Cedar Surge</h5>
+            <p class="small text-secondary">Cedro • Salvia • Musgo</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-secondary">Clásico</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 399</span>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-light" data-quickview='{"name":"Cedar Surge","notes":"Cedro, Salvia, Musgo","price":399,"img":"https://images.unsplash.com/photo-1615109396099-0323ab4f2e1b?q=80&w=1200&auto=format&fit=crop"}'>Vista rápida</button>
+                <button class="btn btn-sm btn-brand" data-addcart='{"name":"Cedar Surge","price":399}'>Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="mujeres" class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="fw-bold mb-0"><i class="bi bi-gender-female me-2"></i>Mujeres</h2>
+      <span class="tag">Elegancia que perdura</span>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/bella_img.jpg" class="card-img-top" alt="Velvet Rose">
+          <div class="card-body">
+            <h5 class="card-title">Velvet Rose</h5>
+            <p class="small text-secondary">Rosa • Lichi • Vainilla</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              <span class="badge text-bg-danger">-15%</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 520</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Velvet Rose","price":520}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/unisex.jpg" class="card-img-top" alt="Citrus Bloom">
+          <div class="card-body">
+            <h5 class="card-title">Citrus Bloom</h5>
+            <p class="small text-secondary">Mandarina • Jazmín • Almizcle</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-warning">Nuevo</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 410</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Citrus Bloom","price":410}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/frag_florales.webp" class="card-img-top" alt="Amber Silk">
+          <div class="card-body">
+            <h5 class="card-title">Amber Silk</h5>
+            <p class="small text-secondary">Ámbar • Pera • Sándalo</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-info">Top ventas</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 560</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Amber Silk","price":560}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/unisex_2.webp" class="card-img-top" alt="Jasmine Cloud">
+          <div class="card-body">
+            <h5 class="card-title">Jasmine Cloud</h5>
+            <p class="small text-secondary">Jazmín • Gardenia • Almizcle blanco</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-secondary">Clásico</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 430</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Jasmine Cloud","price":430}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="unisex" class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="fw-bold mb-0"><i class="bi bi-gender-ambiguous me-2"></i>Unisex</h2>
+      <span class="tag">Versatilidad total</span>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/unisex_2.webp" class="card-img-top" alt="Ocean Drift">
+          <div class="card-body">
+            <h5 class="card-title">Ocean Drift</h5>
+            <p class="small text-secondary">Notas marinas • Lima • Almizcle</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-primary">Fresco</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 460</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Ocean Drift","price":460}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/unisex_3.jpg" class="card-img-top" alt="Fig & Smoke">
+          <div class="card-body">
+            <h5 class="card-title">Fig & Smoke</h5>
+            <p class="small text-secondary">Higo • Incienso • Pachulí</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-success">Botánico</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 540</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Fig & Smoke","price":540}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/unisex.jpg" class="card-img-top" alt="Citrus Musk">
+          <div class="card-body">
+            <h5 class="card-title">Citrus Musk</h5>
+            <p class="small text-secondary">Limón • Neroli • Almizcle</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-warning">Luminoso</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 420</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Citrus Musk","price":420}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card glass h-100">
+          <img src="img/unisex_4.jpg" class="card-img-top" alt="Tea & Rain">
+          <div class="card-body">
+            <h5 class="card-title">Tea & Rain</h5>
+            <p class="small text-secondary">Té verde • Lluvia • Musk blanco</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+              <span class="badge text-bg-info">Ligero</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center justify-content-between">
+              <span class="h5 mb-0">Q 390</span>
+              <button class="btn btn-sm btn-brand" data-addcart='{"name":"Tea & Rain","price":390}'>Añadir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="ofertas" class="container py-5">
+    <div class="glass p-4 p-lg-5 text-center">
+      <h3 class="fw-bold">🔥 Semana Épica: 2x1 en seleccionados</h3>
+      <p class="mb-1">Usa el cupón <span class="badge text-bg-light text-dark">ELIXIR2X1</span> al pagar.</p>
+      <small class="text-secondary">Válido hasta el domingo, aplica en referencias marcadas.</small>
+    </div>
+  </section>
+
+  
+  <section id="personaliza" class="container py-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <h2 class="fw-bold">Crea tu fragancia</h2>
+        <p class="text-secondary">Responde el quiz y te sugerimos tu elixir ideal. También puedes encargar una mezcla personalizada con nuestro perfumista.</p>
+        <form id="quiz" class="glass p-3 p-lg-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">¿Qué clima prefieres?</label>
+              <select class="form-select" name="clima">
+                <option value="fresco">Fresco</option>
+                <option value="templado">Templado</option>
+                <option value="nocturno">Nocturno</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Intensidad</label>
+              <select class="form-select" name="intensidad">
+                <option value="suave">Suave</option>
+                <option value="media">Media</option>
+                <option value="fuerte">Fuerte</option>
+              </select>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Familia olfativa favorita</label>
+              <div class="d-flex flex-wrap gap-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="familia" id="amaderada" value="amaderada" checked>
+                  <label class="form-check-label" for="amaderada">Amaderada</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="familia" id="floral" value="floral">
+                  <label class="form-check-label" for="floral">Floral</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="familia" id="citrica" value="citrica">
+                  <label class="form-check-label" for="citrica">Cítrica</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="familia" id="ambarada" value="ambarada">
+                  <label class="form-check-label" for="ambarada">Ámbar</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 d-grid d-md-flex gap-2">
+              <button type="submit" class="btn btn-brand"><i class="bi bi-stars me-2"></i>Recomendar</button>
+              <button type="reset" class="btn btn-outline-light">Limpiar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass p-4 h-100 d-flex flex-column justify-content-center text-center">
+          <i class="bi bi-magic fs-1 mb-3"></i>
+          <h4 class="fw-bold">¿Tienes una idea exacta?</h4>
+          <p class="text-secondary mb-3">Agenda una sesión virtual y creamos tu fórmula desde cero.</p>
+          <a class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#agendar"><i class="bi bi-camera-video me-2"></i>Agendar sesión</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="blog" class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="fw-bold mb-0">Del blog</h2>
+      <a href="#" class="link-light">Más artículos<i class="bi bi-arrow-right-short ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="card card-glow glass h-100">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="Guía de notas olfativas">
+          <div class="card-body">
+            <h5 class="card-title">Cómo leer notas olfativas</h5>
+            <p class="text-secondary">Aprende a identificar salida, corazón y fondo para elegir como experto.</p>
+            <a href="#" class="btn btn-outline-light btn-sm">Leer</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="card card-glow glass h-100">
+          <img src="img/devos_img.jpg" class="card-img-top" alt="Duración del perfume">
+          <div class="card-body">
+            <h5 class="card-title">Trucos para mayor duración</h5>
+            <p class="text-secondary">Puntos de pulso, hidratación y fijadores naturales.</p>
+            <a href="#" class="btn btn-outline-light btn-sm">Leer</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="card card-glow glass h-100">
+          <img src="img/combo_levos.jpg" class="card-img-top" alt="Cuidado de frascos">
+          <div class="card-body">
+            <h5 class="card-title">Cuida tus frascos</h5>
+            <p class="text-secondary">Luz, temperatura y cómo conservar tu esencia favorita.</p>
+            <a href="#" class="btn btn-outline-light btn-sm">Leer</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="newsletter" class="container py-5">
+    <div class="glass p-4 p-lg-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h3 class="fw-bold mb-1">Únete al Círculo Mr. Elixir</h3>
+          <p class="text-secondary mb-0">Recibe lanzamientos, cupones y acceso a ediciones privadas.</p>
+        </div>
+        <div class="col-lg-5">
+          <form class="d-flex gap-2" onsubmit="event.preventDefault(); showToast('¡Te has suscrito!'); this.reset();">
+            <input required type="email" class="form-control form-control-lg" placeholder="Tu correo">
+            <button class="btn btn-brand btn-lg" type="submit">Suscribirme</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="contacto" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2 class="fw-bold">Contacto</h2>
+        <p class="text-secondary">¿Dudas sobre envíos, ingredientes o personalización? Escríbenos.</p>
+        <form class="glass p-3 p-lg-4" onsubmit="event.preventDefault(); showToast('Mensaje enviado. ¡Gracias!'); this.reset();">
+          <div class="row g-3">
+            <div class="col-md-6"><input required type="text" class="form-control" placeholder="Nombre"></div>
+            <div class="col-md-6"><input required type="email" class="form-control" placeholder="Correo"></div>
+            <div class="col-12"><input type="text" class="form-control" placeholder="Asunto"></div>
+            <div class="col-12"><textarea required class="form-control" rows="4" placeholder="Tu mensaje"></textarea></div>
+            <div class="col-12 d-grid d-md-flex gap-2"><button class="btn btn-brand" type="submit">Enviar</button><button class="btn btn-outline-light" type="reset">Limpiar</button></div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass p-2 h-100">
+          <iframe title="Ubicación Mr. Elixir" style="border:0; width:100%; height:100%; min-height:340px; border-radius:1rem;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Guatemala&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <footer class="border-top border-light-subtle py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="small text-secondary">© <span id="year"></span> Mr. Elixir. Todos los derechos reservados.</div>
+      <div class="d-flex gap-3 fs-5">
+        <a class="link-light" href="https://www.instagram.com/mrelixir8/?utm_source=qr&r=nametag" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a class="link-light" href="https://www.tiktok.com/@mr.elixir49?_r=1&_d=eli28m7lde67ee&sec_uid=MS4wLjABAAAANdwXw7tBuCTy813ci0f8kDG0v8rqnYyHOIvDnhZiGqf57fvwi1BQkA6y5AeubMzr&share_author_id=7540719971980067896&sharer_language=es&source=h5_m&u_code=em249kj3beig2c&timestamp=1755714827&user_id=7540719971980067896&sec_user_id=MS4wLjABAAAANdwXw7tBuCTy813ci0f8kDG0v8rqnYyHOIvDnhZiGqf57fvwi1BQkA6y5AeubMzr&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7538804457527609093&share_link_id=2bd6c5c9-10a1-4481-8906-383398b1ba9d&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        <a class="link-light" href="https://www.facebook.com/share/1CpiDQCTPs/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a class="link-light" href="https://www.youtube.com/watch?v=lILgFO_3HGo" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+ 
+  <button id="toTop" class="btn btn-brand btn-lg rounded-circle" aria-label="Volver arriba"><i class="bi bi-chevron-up"></i></button>
+
+ 
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="filters" aria-labelledby="filtersLabel">
+    <div class="offcanvas-header">
+      <h5 id="filtersLabel">Filtros</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="mb-3">
+        <label class="form-label">Precio máximo (Q)</label>
+        <input type="range" class="form-range" min="200" max="800" step="10" id="priceRange">
+        <div class="d-flex justify-content-between small"><span>Q200</span><span id="priceVal">Q 800</span></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Familia olfativa</label>
+        <select class="form-select" id="familySelect">
+          <option value="">Todas</option>
+          <option>Amaderada</option>
+          <option>Floral</option>
+          <option>Cítrica</option>
+          <option>Ámbar</option>
+          <option>Fresco</option>
+        </select>
+      </div>
+      <button class="btn btn-brand w-100" id="applyFilters"><i class="bi bi-filter-circle me-2"></i>Aplicar</button>
+    </div>
+  </div>
+
+ 
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cart" aria-labelledby="cartLabel">
+    <div class="offcanvas-header">
+      <h5 id="cartLabel"><i class="bi bi-bag me-2"></i>Carrito</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul class="list-group list-group-flush" id="cartItems"></ul>
+      <div class="mt-3 d-flex justify-content-between align-items-center">
+        <strong>Total:</strong>
+        <strong id="cartTotal">Q 0</strong>
+      </div>
+      <button class="btn btn-brand mt-3" onclick="showToast('Compra realizada. ¡Gracias!')"><i class="bi bi-credit-card me-2"></i>Pagar</button>
+    </div>
+  </div>
+
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass p-2">
+        <div class="modal-header border-0">
+          <h5 class="modal-title"><i class="bi bi-search me-2"></i>Buscar perfumes</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="search" class="form-control form-control-lg" placeholder="Escribe una nota, marca o nombre...">
+          <p class="small text-secondary mt-2">Tip: prueba con "ámbar", "vetiver" o "vainilla".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="modal fade" id="quickview" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content glass">
+        <div class="row g-0">
+          <div class="col-md-6 d-none d-md-block">
+            <img id="qvImg" src="" alt="Vista rápida" class="w-100 h-100 object-fit-cover rounded-start-4">
+          </div>
+          <div class="col-md-6">
+            <div class="modal-header border-0">
+              <h5 class="modal-title" id="qvTitle">Producto</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p id="qvNotes" class="text-secondary"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="h4 mb-0" id="qvPrice">Q 0</span>
+                <button class="btn btn-brand" id="qvAdd">Añadir al carrito</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="agendar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content glass p-2">
+        <div class="modal-header border-0">
+          <h5 class="modal-title"><i class="bi bi-calendar-heart me-2"></i>Agenda tu sesión</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); showToast('¡Sesión agendada! Nos vemos pronto.'); this.reset();" class="row g-3">
+            <div class="col-12"><input type="text" class="form-control" placeholder="Nombre" required></div>
+            <div class="col-md-6"><input type="email" class="form-control" placeholder="Correo" required></div>
+            <div class="col-md-6"><input type="datetime-local" class="form-control" required></div>
+            <div class="col-12"><button class="btn btn-brand w-100" type="submit">Confirmar</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1080">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">Acción realizada.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.style.display = window.scrollY > 400 ? 'inline-flex' : 'none';
+    });
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-bs-theme') === 'dark';
+      html.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      themeBtn.innerHTML = isDark ? '<i class="bi bi-brightness-high"></i>' : '<i class="bi bi-moon-stars"></i>';
+    });
+
+    const root = document.documentElement;
+    document.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => {
+      const scheme = s.dataset.scheme;
+      if(scheme === 'neon'){
+        root.style.setProperty('--brand-1', '#22d3ee');
+        root.style.setProperty('--brand-2', '#a855f7');
+        root.style.setProperty('--brand-3', '#fb7185');
+      } else if(scheme === 'aqua'){
+        root.style.setProperty('--brand-1', '#14b8a6');
+        root.style.setProperty('--brand-2', '#60a5fa');
+        root.style.setProperty('--brand-3', '#c084fc');
+      } else {
+        root.style.setProperty('--brand-1', '#7c3aed');
+        root.style.setProperty('--brand-2', '#06b6d4');
+        root.style.setProperty('--brand-3', '#f43f5e');
+      }
+      showToast('Paleta aplicada');
+    }));
+
+    
+    const toastEl = document.getElementById('liveToast');
+    const toast = new bootstrap.Toast(toastEl, { delay: 2000 });
+    function showToast(msg){ toastEl.querySelector('.toast-body').textContent = msg; toast.show(); }
+
+   
+    const cart = [];
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+
+    function renderCart(){
+      cartItems.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        const li = document.createElement('li');
+        li.className = 'list-group-item bg-transparent text-white d-flex justify-content-between align-items-center';
+        li.innerHTML = `<div><strong>${item.name}</strong><div class="small text-secondary">x${item.qty}</div></div>
+                        <div class="d-flex align-items-center gap-2">
+                          <span>Q ${item.price * item.qty}</span>
+                          <button class="btn btn-sm btn-outline-light" aria-label="Eliminar" data-remove="${idx}"><i class="bi bi-x"></i></button>
+                        </div>`;
+        cartItems.appendChild(li);
+      });
+      cartTotal.textContent = 'Q ' + total;
+      cartCount.textContent = cart.reduce((a,b)=>a+b.qty,0);
+    }
+
+    function addToCart(name, price){
+      const existing = cart.find(i => i.name === name);
+      if(existing) existing.qty += 1; else cart.push({name, price, qty:1});
+      renderCart(); showToast('Añadido al carrito');
+    }
+
+    cartItems.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove]');
+      if(!btn) return;
+      const idx = +btn.dataset.remove; cart.splice(idx,1); renderCart(); showToast('Eliminado del carrito');
+    });
+
+    document.body.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-addcart]');
+      if(addBtn){ const data = JSON.parse(addBtn.getAttribute('data-addcart')); addToCart(data.name, data.price); }
+
+      const qvBtn = e.target.closest('[data-quickview]');
+      if(qvBtn){ const data = JSON.parse(qvBtn.getAttribute('data-quickview')); openQuickview(data); }
+    });
+
+   
+    function openQuickview(data){
+      document.getElementById('qvImg').src = data.img;
+      document.getElementById('qvTitle').textContent = data.name;
+      document.getElementById('qvNotes').textContent = data.notes;
+      document.getElementById('qvPrice').textContent = 'Q ' + data.price;
+      const add = document.getElementById('qvAdd');
+      add.replaceWith(add.cloneNode(true)); // remove previous listeners
+      const newAdd = document.getElementById('qvAdd');
+      newAdd.addEventListener('click', () => addToCart(data.name, data.price));
+      new bootstrap.Modal('#quickview').show();
+    }
+
+    
+    document.getElementById('quiz').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const clima = form.clima.value; const intensidad = form.intensidad.value; const familia = form.familia.value;
+      let sugerencia = 'Citrus Musk';
+      if(familia==='amaderada' && intensidad!=='suave') sugerencia = 'Noctis Leather';
+      if(familia==='floral' && clima!=='nocturno') sugerencia = 'Velvet Rose';
+      if(familia==='citrica') sugerencia = 'Citrus Bloom';
+      if(familia==='ambarada') sugerencia = 'Amber Silk';
+      const msg = `Recomendación: ${sugerencia} — perfecto para clima ${clima} con intensidad ${intensidad}.`;
+      showToast(msg);
+    });
+
+    
+    const priceRange = document.getElementById('priceRange');
+    const priceVal = document.getElementById('priceVal');
+    priceRange.addEventListener('input', ()=> priceVal.textContent = 'Q ' + priceRange.value);
+    document.getElementById('applyFilters').addEventListener('click', ()=>{
+      const max = +priceRange.value;
+      document.querySelectorAll('#hombres .card').forEach(card=>{
+        const priceText = card.querySelector('.h5').textContent.replace(/[^0-9]/g,'');
+        const price = +priceText; card.parentElement.style.display = price <= max ? '' : 'none';
+      });
+      showToast('Filtros aplicados');
+    });
+  </script>
+</body>
+</html>

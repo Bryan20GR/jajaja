@@ -1,0 +1,417 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            scroll-behavior: smooth;
+            background: #f8f9fa;
+        }
+       
+        .navbar {
+            background: linear-gradient(90deg, #902d99, #b586ff);
+        }
+     
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+       
+        .sidebar {
+            height: 100vh;
+            position: sticky;
+            top: 70px;
+            padding-top: 1rem;
+            background-color: #ffffff;
+            border-right: 2px solid #dee2e6;
+        }
+        .sidebar a {
+            font-weight: 500;
+        }
+        .sidebar a:hover {
+            background-color: #0d6efd;
+            color: white;
+        }
+       
+        section {
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        #infancia { background: #5798f8; }
+        #juventud { background: #b667ff; }
+        #logros { background: #76d0d6; }
+        #actualidad { background: #6b92ff; }
+        .titulo-gerente {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff4d6d, #6f42c1, #00c3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Fundadores</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Mr. Elixir</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Gerente">Gerente</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Analista">Analista</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Administradora">Administradora</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Contador">Contador</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Marketing">S.Marketing</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section id="Gerente">
+        
+
+        <div class="container-fluid mt-5 pt-4">
+        <div class="row">
+           
+            <aside class="col-md-3 col-lg-2 sidebar">
+                <div class="text-center mb-4">
+                    <h1 class="titulo-gerente">Gerente</h1>
+                    <img src="CRIS.jpeg" alt="Foto Personal" class="profile-img">
+                    <h5 class="mt-5">Cristofer Geovany Asencio Solares</h5>
+                   
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#infancia" class="list-group-item list-group-item-action">Infancia</a>
+                    <a href="#juventud" class="list-group-item list-group-item-action">Juventud</a>
+                    <a href="#logros" class="list-group-item list-group-item-action">Logros</a>
+                    <a href="#actualidad" class="list-group-item list-group-item-action">Actualidad</a>
+                </div>
+            </aside>
+
+       
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+
+        <section id="infancia">
+    <h2 class="text-danger">Cristofer Geovany Asencio Solares</h2>
+      <br>
+                    <br>
+                    <br>
+                
+    <p>
+        Durante mi infancia crecí en un ambiente lleno de apoyo familiar, donde aprendí la importancia 
+        de la responsabilidad y el respeto hacia los demás. Siempre fui un niño curioso, que disfrutaba 
+        de los juegos con amigos en la calle, pero también valoraba mucho el estudio en la escuela. 
+        Esta etapa me ayudó a desarrollar la disciplina y los buenos hábitos que hoy forman parte de mí.
+    </p>
+</section>
+
+<section id="juventud">
+    <h2>Juventud</h2>
+    <p>
+        En mi juventud empecé a definir con mayor claridad mis intereses. Descubrí que la contabilidad 
+        y los números eran algo que me apasionaba, lo que me motivó a seguir la carrera de Perito Contador. 
+        Además, esta etapa me enseñó la importancia de la perseverancia y del esfuerzo, ya que combinar 
+        estudios con responsabilidades personales no siempre fue sencillo, pero siempre valió la pena.
+    </p>
+</section>
+
+<section id="logros">
+    <h2>Logros</h2>
+    <ul>
+        <li>Estudiante de Perito Contador con buenas calificaciones y reconocimientos académicos.</li>
+        <li>Participación en proyectos escolares que fortalecieron mi formación profesional.</li>
+        <li>Experiencia laboral temprana como cajero, lo que me ha brindado habilidades en atención al cliente y manejo de dinero.</li>
+    </ul>
+</section>
+
+<section id="actualidad">
+    <h2>Actualidad</h2>
+    <p>
+        Actualmente tengo 18 años y me desempeño como cajero, lo que me permite crecer en el ámbito laboral 
+        mientras continúo mis estudios en contaduría. Este trabajo me ha enseñado a ser organizado, 
+        responsable y a valorar el esfuerzo diario. Me encuentro motivado, con planes de seguir 
+        preparándome para lograr mis metas profesionales y personales, siempre con la vista puesta 
+        en un futuro lleno de oportunidades.
+    </p>
+</section>
+    </main>
+        
+
+    </section>
+    
+
+    <section id="Analista">
+    
+       
+   
+    <div class="container-fluid mt-5 pt-4">
+        <div class="row">
+           
+            <aside class="col-md-3 col-lg-2 sidebar">
+                <div class="text-center mb-4">
+                    <h1 class="titulo-gerente">Analista</h1>
+                    <img src="WhatsApp Image 2025-08-20 at 7.45.58 AM.jpeg" alt="Foto Personal" class="profile-img">
+                    <h5 class="mt-3">Jared Rodrigo Guerra Colomo</h5>
+                    
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#infancia" class="list-group-item list-group-item-action">Infancia</a>
+                    <a href="#juventud" class="list-group-item list-group-item-action">Juventud</a>
+                    <a href="#logros" class="list-group-item list-group-item-action">Logros</a>
+                    <a href="#actualidad" class="list-group-item list-group-item-action">Actualidad</a>
+                </div>
+            </aside>
+
+       
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+               
+                <section id="infancia">
+                    <h2 class="text-danger">Jared Rodrigo Guerra Colomo</h2>
+                      <br>
+                    <br>
+                    <br>
+                    
+                    <p>En esa etapa de mi vida es muy relevante debido ya que en esas épocas comencé 
+                        a forjar una una conducta educada y tranquila como al mismo tiempo se comenzaba 
+                        a generar mi propia personalidad, etapa que para cada persona es muy importante
+                        debido a los valores que forman a la persona, caso el cual fue el mio no solo
+                        en el colegio sino tambien en el hogar y como persona en general.
+                    </p>
+                </section>
+
+                <section id="juventud">
+                    <h2>Juventud</h2>
+                    <p>A lo que respecta mi adolescencia, mi personalidad se fue forjan aun mas 
+                        al igual que mis gustos por la computacion y el habla de otros idiomas eran temas 
+                        que me describian como persona.
+                    
+                    </p>
+                </section>
+
+                <section id="logros">
+                    <h2>Logros</h2>
+                    <ul>
+                        <li>Graduado con honores en la Escuela Rural Mixta lo de Ramirez y en 
+                            Colegio Evangelico la Verdad es Jesus.
+                        </li>
+                        <li>Participe en el proyecto de Seminario de la promo 2025 de 6to perito contador</li>
+                        <li>Reconocido como alumno destacado en el curso de ingles avanzado de JJ.</li>
+                    </ul>
+                </section>
+
+                <section id="actualidad">
+                    <h2> Actualidad
+                    </h2>
+                    <p>A sol de hoy me encuentro en condiciones estables tanto economicas como  psicologicamente
+                        hablando, con metas cumplidas y por cumplir. Actualmente me dedico a ser auxiliar de todo tipo en la Bodegona, unidad ubicada en Barcenas.
+                    </p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    </section>
+    <section id="Administradora">
+        <div class="container-fluid mt-5 pt-4">
+        <div class="row">
+            
+            <aside class="col-md-3 col-lg-2 sidebar">
+                <div class="text-center mb-4">
+                    <h1 class="titulo-gerente">Administradora</h1>
+                    <img src="WhatsApp Image 2025-08-20 at 7.45.11 AM.jpeg " alt="Foto Personal" class="profile-img">
+                    <h5 class="mt-3">Alison Suasly Cordova Dónis</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#infancia" class="list-group-item list-group-item-action">Infancia</a>
+                    <a href="#juventud" class="list-group-item list-group-item-action">Juventud</a>
+                    <a href="#logros" class="list-group-item list-group-item-action">Logros</a>
+                    <a href="#actualidad" class="list-group-item list-group-item-action">Actualidad</a>
+                    <a href="#habilidades" class="list-group-item list-group-item-action">Habilidades</a>
+                </div>
+            </aside>
+
+        
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                
+                <section id="infancia">
+                    <h2 class="text-danger">Alisson Suasly Cordova Dónis</h2>
+                      <br>
+                    <br>
+                    <br>
+                    
+                    <p>Desde que recuerdo siempre he sido una persona con caracter fuerte, persistente, paciente y perfeccionista, usualmente suelo ser ordenada y prefiero mi espacio personal.  </p>
+                </section>
+
+                <section id="juventud">
+                    <h2>Juventud</h2>
+                    <p>Con forme el tiempo he desarrollado habilidades como la comunicacion en equipo, resolucion de problemas, adaptabilidad, creatividad, empatia y capacidad de aprendizaje. </p>
+                </section>
+
+                <section id="logros">
+                    <h2>Logros</h2>
+                    <ul>
+                        <li>Graduada con honores en primaria y basicos</li>
+                        <li>Participación en diplomados</li>
+                        <li>Reconocimientos por destacar en ambitos de cumplimiento y honores</li>
+                    </ul>
+                </section>
+
+                <section id="actualidad">
+                    <h2>Actualidad</h2>
+                    <p>Actualmente me dedico a estudiar en una institucion privada en el diversificado de Perito en administración de empresas, con seguimiento de diplomados en excel y power bi. </p>
+                </section>
+                <section id="habilidades" class="habilidades">
+                    <h2>Habilidades</h2>
+                    <ul>
+                        <li>Aprendizaje rapido</li>
+                        <li>Orientacion a los resultados</li>
+                        <li>Pensamiento critico</li>
+                        <li>Creatividad</li>
+                    </ul>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+    </section>
+    <section id="Contador">
+        <div class="container-fluid mt-5 pt-4">
+        <div class="row">
+           
+            <aside class="col-md-3 col-lg-2 sidebar">
+                <div class="text-center mb-4">
+                    <h1 class="titulo-gerente">Contador</h1>
+                    <img src="WhatsApp Image 2025-08-20 at 8.15.46 AM.jpeg" alt="Foto Personal" class="profile-img">
+                    <h5 class="mt-3">José Alejandro Reyes Chamalé</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#infancia" class="list-group-item list-group-item-action">Infancia</a>
+                    <a href="#juventud" class="list-group-item list-group-item-action">Juventud</a>
+                    <a href="#logros" class="list-group-item list-group-item-action">Logros</a>
+                    <a href="#actualidad" class="list-group-item list-group-item-action">experiencia laboral</a>
+                </div>
+            </aside>
+
+       
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+               
+                <section id="infancia">
+                    <h2 class="text-danger">José Alejandro Reyes Chamalé</h2>
+                      <br>
+                    <br>
+                    <br>
+                    <br>
+                    <p>Desde pequeño mostré interés por aprender y explorar el mundo que me rodeaba y me gustaba mucho jugar fútbol y las matemáticas</p>
+                </section>
+
+                <section id="juventud">
+                    <h2>Juventud</h2>
+                    <p>En mi adolescencia descubrí mis pasiones y comencé a desarrollar habilidades que hoy forman parte de mi vida profesional.
+                    <br>
+                    </p>
+                </section>
+
+                <section id="logros">
+                    <h2>Logros</h2>
+                    <ul>
+                        <li>Graduación con honores en Perito Contador con Orientación en Computación.</li>
+                        <li>Participación en proyectos destacados como el proyecto de nación de mi colegio que gano el primer lugar.</li>
+                        <li>Reconocimientos por camponatos de fútbol, canto  y baile.</li>
+                    </ul>
+                </section>
+
+                <section id="actualidad">
+                    <h2>Experiencia Laboral</h2>
+                    <p>Actualmente me dedico a trabajar y estudiar, trabajo en el centro comercial de Santa Clara y trabajo en un local llamado Sport Futura. <br>
+                    tambien he trabajado por mi cuenta igualmente referida en el negocio del comercio</p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    </section>
+    <section id="Marketing">
+         <div class="container-fluid mt-5 pt-4">
+        <div class="row">
+            
+            <aside class="col-md-3 col-lg-2 sidebar">
+                <div class="text-center mb-4">
+                    <h1 class="titulo-gerente">S. Marketing</h1>
+                  
+                    <img src="WhatsApp Image 2025-08-20 at 8.28.24 AM.jpeg" alt="Foto Personal" class="profile-img">
+                    <h5 class="mt-3">Bryan Antonio Gutierrez Rivas </h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#infancia" class="list-group-item list-group-item-action">Infancia</a>
+                    <a href="#juventud" class="list-group-item list-group-item-action">Juventud</a>
+                    <a href="#logros" class="list-group-item list-group-item-action">Logros</a>
+                    <a href="#actualidad" class="list-group-item list-group-item-action">Actualidad</a>
+                </div>
+            </aside>
+
+        
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                
+                <section id="infancia">
+                    <h2 class="text-danger" >Bryan Antonio Gutierrez Rivas</h2>
+                      <br>
+                    <br>
+                    <br>
+                    
+                    <p>Desde pequeño mostré interés por aprender y explorar el mundo que me rodeaba siendo curioso 
+                        <br> por saber como funcionaba todo lo que esta en mi alrededor 
+                    </p>
+                </section>
+
+                <section id="juventud">
+                    <h2>Juventud</h2>
+                    <p>En mi adolescencia descubrí mis pasiones y comencé a desarrollar habilidades que hoy forman parte de mi vida profesional
+                        <br> me gusta escuchar musica, soy una persona bastante profesional en sus actividades y respetuosa 
+                    </p>
+                </section>
+
+                <section id="logros">
+                    <h2>Logros</h2>
+                    <ul>
+                        <li>Graduación en perito contador con orientacion en computacion </li>
+                        <li>Participación en proyectos destacados como en el quue estan navegando </li>
+                        <li>Reconocimientos</li>
+                    </ul>
+                </section>
+
+                <section id="actualidad">
+                    <h2>Actualidad</h2>
+                    <p>Actualmente me dedico a programador y desarallor web </p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+        
+    </section>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
